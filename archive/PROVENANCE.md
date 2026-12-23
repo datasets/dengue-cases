@@ -50,7 +50,7 @@ Yearly bulletins of the Pan American Health Organization (PAHO), `https://ais.pa
 
 World totals: WHO gives 505,430 for 2000 (here 510,155), 5.2 million for 2019 (5.11 million), 6.5 million for 2023 (6.56 million) and, for 2024, 14,434,584 in its Weekly Epidemiological Record and "over 14.6 million" in its fact sheet (14,507,175). WHO has no full-year total for 2025 that we could find.
 
-Locally caught cases in the EU/EEA, from the European Centre for Disease Prevention and Control (ECDC): 71 in 2022, 130 in 2023 (same here); 304 then 328 in 2024 (333 here, because the French and Spanish figures come from WHO's dashboard).
+Locally caught cases in the EU/EEA, from the European Centre for Disease Prevention and Control (ECDC): 71 in 2022, 130 in 2023 (same here); 304 then 328 in 2024 (333 here: France 85 and Spain 10 from WHO's dashboard, Italy 238 from ECDC's Atlas; ECDC's table has 83, 8 and 213).
 
 ## Figures left out of the totals
 

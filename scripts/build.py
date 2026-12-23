@@ -4,7 +4,7 @@ Source: the "national extract" of OpenDengue (London School of Hygiene and Tropi
 https://github.com/OpenDengue/master-repo/tree/main/data/releases. The newest release folder is found by script.
 
 The rule for a yearly total: add up the rows of the national extract that carry that place and year. OpenDengue has
-already chosen one set of rows for each place and year (yearly, monthly or weekly; the source with the highest total),
+already chosen one set of rows for each place and year (yearly, monthly or weekly; usually the source with the highest total),
 so nothing is counted twice; this script checks that and stops if it is ever not so.
 
 Writes data/cases-by-place.csv, data/cases-by-region.csv and data/same-places.csv.

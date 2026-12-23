@@ -267,7 +267,7 @@
     {
       "name": "world-and-brazil",
       "title": "Reported dengue cases hit 14.5 million in 2024, and seven in ten were in Brazil",
-      "description": "Dengue cases reported in each year, 1990 to 2025, in Brazil and in every other country and territory with figures. More places report now than in the 1990s, so part of the rise is better counting.",
+      "description": "Dengue cases reported in each year, 1990 to 2025, in Brazil and in every other country and territory with figures. More places report now than in the 1990s, so part of the rise is better counting. The Philippines has no figures after 2023.",
       "resources": [
         "cases-by-place"
       ],
@@ -441,8 +441,8 @@
     },
     {
       "name": "europe-local-cases",
-      "title": "Dengue caught in France, Italy and Spain jumped from 3 cases in 2021 to 333 in 2024",
-      "description": "People who caught dengue at home in mainland France, Italy or Spain, not on a trip abroad, each year from 2010 to 2025. French overseas territories are counted separately.",
+      "title": "Dengue caught in France, Italy and Spain jumped from 3 cases in 2021 to more than 300 in 2024",
+      "description": "People who caught dengue at home in mainland France, Italy or Spain, not on a trip abroad, each year from 2010 to 2025. French overseas territories are counted separately. The European disease agency's own table says 304 for 2024.",
       "resources": [
         "cases-by-place"
       ],

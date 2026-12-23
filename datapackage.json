@@ -1,0 +1,548 @@
+{
+  "name": "dengue-cases",
+  "title": "Dengue Cases by Country and Year",
+  "description": "The world reported 14.5 million dengue cases in 2024, more than double any other year, and seven in ten were in Brazil. Reported dengue cases by year for 143 countries and territories, from 1955 to 2025, with totals for each region and the world.",
+  "keywords": [
+    "dengue cases by country",
+    "dengue cases by year",
+    "dengue fever statistics",
+    "dengue cases worldwide 2024",
+    "dengue in Brazil",
+    "dengue outbreak data",
+    "dengue in Europe",
+    "mosquito-borne disease data"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0. Credit: OpenDengue, London School of Hygiene & Tropical Medicine",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenDengue, national extract, version 1.4 (10 December 2026)",
+      "path": "https://github.com/OpenDengue/master-repo/tree/main/data/releases"
+    },
+    {
+      "title": "OpenDengue project site",
+      "path": "https://opendengue.org/"
+    },
+    {
+      "title": "Clarke et al. (2024), A global dataset of publicly available dengue case count data, Scientific Data 11, 296",
+      "path": "https://doi.org/10.1038/s41597-024-03120-7"
+    }
+  ],
+  "status": "monitored",
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "maxLagDays": 730,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "cases-by-place": {
+          "key": [
+            "iso3",
+            "year"
+          ],
+          "dateField": "year",
+          "minRows": 4500
+        },
+        "cases-by-region": {
+          "key": [
+            "year",
+            "region"
+          ],
+          "dateField": "year"
+        },
+        "same-places": {
+          "key": "year",
+          "dateField": "year",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "cases-by-place",
+      "path": "data/cases-by-place.csv",
+      "title": "Reported dengue cases by country or territory and year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "iso3",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "Three-letter ISO 3166 code of the country or territory."
+          },
+          {
+            "name": "place",
+            "type": "string",
+            "description": "Country or territory. Territories such as Puerto Rico, Reunion and New Caledonia have their own rows and are not included in the figure for the country they belong to."
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "Africa, Americas, Asia, Europe or Oceania, by location (United Nations regions). Reunion is in Africa, for example.",
+            "constraints": {
+              "enum": [
+                "Africa",
+                "Americas",
+                "Asia",
+                "Europe",
+                "Oceania"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year. For weekly figures this is the reporting year, which can start or end a few days off 1 January."
+          },
+          {
+            "name": "cases",
+            "type": "integer",
+            "description": "Dengue cases reported in the year: the sum of the weekly, monthly or yearly figures OpenDengue holds for it. A place with no figures for a year has no row; 0 means the source gave zero."
+          },
+          {
+            "name": "full_year",
+            "type": "string",
+            "description": "yes if the figures cover at least 358 days of the year, no if some weeks or months are missing. Missing periods may have had no cases or no report.",
+            "constraints": {
+              "enum": [
+                "yes",
+                "no"
+              ]
+            }
+          },
+          {
+            "name": "days_covered",
+            "type": "integer",
+            "description": "Number of days of the year the figures cover. A year of 52 or 53 weekly figures has 364 or 371 days."
+          },
+          {
+            "name": "case_definition",
+            "type": "string",
+            "description": "What the source counted, in OpenDengue's standard terms: Total (all reported cases), Suspected, Probable, Confirmed, or a mix. Several terms, split by a semicolon, mean it changed within the year."
+          },
+          {
+            "name": "time_resolution",
+            "type": "string",
+            "description": "Whether the total comes from yearly, monthly or weekly figures.",
+            "constraints": {
+              "enum": [
+                "yearly",
+                "monthly",
+                "weekly"
+              ]
+            }
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "Who published the figures OpenDengue collected."
+          },
+          {
+            "name": "source_id",
+            "type": "string",
+            "description": "OpenDengue's code for the source; its sourcedata file lists the original link for each code. For weekly or monthly sources, the part of the code all the periods share."
+          },
+          {
+            "name": "in_totals",
+            "type": "string",
+            "description": "yes if the row is counted in the region and world totals; no for a part-filled year or a figure that is clearly wrong (see note).",
+            "constraints": {
+              "enum": [
+                "yes",
+                "no"
+              ]
+            }
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "Why a row is left out of the totals; blank otherwise."
+          }
+        ]
+      }
+    },
+    {
+      "name": "cases-by-region",
+      "path": "data/cases-by-region.csv",
+      "title": "Reported dengue cases by region and for the world, by year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "region"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "World, Africa, Americas, Asia, Europe or Oceania.",
+            "constraints": {
+              "enum": [
+                "World",
+                "Africa",
+                "Americas",
+                "Asia",
+                "Europe",
+                "Oceania"
+              ]
+            }
+          },
+          {
+            "name": "cases",
+            "type": "integer",
+            "description": "Dengue cases reported in the year, all places with figures added up."
+          },
+          {
+            "name": "places_listed",
+            "type": "integer",
+            "description": "Countries and territories with a figure for the year, zero included."
+          },
+          {
+            "name": "places_with_cases",
+            "type": "integer",
+            "description": "Countries and territories that reported at least one case."
+          },
+          {
+            "name": "places_full_year",
+            "type": "integer",
+            "description": "Countries and territories whose figures cover the whole year."
+          }
+        ]
+      }
+    },
+    {
+      "name": "same-places",
+      "path": "data/same-places.csv",
+      "title": "World dengue cases on a fixed set of places, 2000 onwards",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "places",
+            "type": "integer",
+            "description": "Number of countries and territories in the fixed set: those with full-year figures for every year since 2000."
+          },
+          {
+            "name": "cases_same_places",
+            "type": "integer",
+            "description": "Dengue cases reported by the fixed set of places. Use this to compare years."
+          },
+          {
+            "name": "cases_all_places",
+            "type": "integer",
+            "description": "Dengue cases reported by every place with figures in that year."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "world-and-brazil",
+      "title": "Reported dengue cases hit 14.5 million in 2024, and seven in ten were in Brazil",
+      "description": "Dengue cases reported in each year, 1990 to 2025, in Brazil and in every other country and territory with figures. More places report now than in the 1990s, so part of the rise is better counting.",
+      "resources": [
+        "cases-by-place"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.cases) / 1000000",
+            "as": "m"
+          },
+          {
+            "filter": "datum.yr >= 1990 && datum.in_totals == 'yes'"
+          },
+          {
+            "calculate": "datum.iso3 == 'BRA' ? 'Brazil' : 'Everywhere else'",
+            "as": "where"
+          },
+          {
+            "calculate": "datum.iso3 == 'BRA' ? 0 : 1",
+            "as": "ord"
+          }
+        ],
+        "layer": [
+          {
+            "transform": [
+              {
+                "aggregate": [
+                  {
+                    "op": "sum",
+                    "field": "m",
+                    "as": "mm"
+                  }
+                ],
+                "groupby": [
+                  "yr",
+                  "where",
+                  "ord"
+                ]
+              }
+            ],
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "ordinal",
+                "axis": {
+                  "title": "Year",
+                  "values": [
+                    1990,
+                    1995,
+                    2000,
+                    2005,
+                    2010,
+                    2015,
+                    2020,
+                    2025
+                  ],
+                  "labelAngle": 0
+                }
+              },
+              "y": {
+                "field": "mm",
+                "type": "quantitative",
+                "stack": "zero",
+                "axis": {
+                  "title": "Reported cases (millions)",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    16
+                  ]
+                }
+              },
+              "color": {
+                "field": "where",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Brazil",
+                    "Everywhere else"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top"
+                }
+              },
+              "order": {
+                "field": "ord",
+                "type": "quantitative"
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "ordinal",
+                  "title": "Year"
+                },
+                {
+                  "field": "where",
+                  "type": "nominal",
+                  "title": "Where"
+                },
+                {
+                  "field": "mm",
+                  "type": "quantitative",
+                  "title": "Cases (millions)",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "aggregate": [
+                  {
+                    "op": "sum",
+                    "field": "m",
+                    "as": "tot"
+                  }
+                ],
+                "groupby": [
+                  "yr"
+                ]
+              },
+              {
+                "filter": "datum.yr == 2019 || datum.yr >= 2023"
+              },
+              {
+                "calculate": "format(datum.tot, '.1f')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -7,
+              "fontSize": 11,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "ordinal"
+              },
+              "y": {
+                "field": "tot",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "europe-local-cases",
+      "title": "Dengue caught in France, Italy and Spain jumped from 3 cases in 2021 to 333 in 2024",
+      "description": "People who caught dengue at home in mainland France, Italy or Spain, not on a trip abroad, each year from 2010 to 2025. French overseas territories are counted separately.",
+      "resources": [
+        "cases-by-place"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 300,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.cases)",
+            "as": "n"
+          },
+          {
+            "filter": "datum.yr >= 2010 && datum.yr <= 2025 && (datum.iso3 == 'FRA' || datum.iso3 == 'ITA' || datum.iso3 == 'ESP')"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "n",
+                "as": "total"
+              }
+            ],
+            "groupby": [
+              "yr"
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "ordinal",
+            "axis": {
+              "title": "Year",
+              "values": [
+                2010,
+                2015,
+                2020,
+                2025
+              ],
+              "labelAngle": 0
+            }
+          },
+          "y": {
+            "field": "total",
+            "type": "quantitative",
+            "axis": {
+              "title": "Locally caught cases",
+              "tickCount": 5
+            },
+            "scale": {
+              "domain": [
+                0,
+                360
+              ]
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "color": "#111827"
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "ordinal",
+                  "title": "Year"
+                },
+                {
+                  "field": "total",
+                  "type": "quantitative",
+                  "title": "Locally caught cases"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "dy": -7,
+              "fontSize": 11,
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "total",
+                "type": "quantitative",
+                "format": "d"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

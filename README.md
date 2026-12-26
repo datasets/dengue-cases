@@ -5,7 +5,7 @@ The world reported 14.5 million dengue cases in 2024, more than double any other
 - **2024 was a record even without Brazil.** Brazil reported 10.3 million cases. Everywhere else with figures reported 4.2 million, up from 3.5 million in 2023.
 - **2025 fell by more than half, to 5.6 million**, and still ranks third, after 2024 and 2023. The 83 places with full figures for both years fell by 61%.
 - **The Americas reported nine in ten cases in 2024.** They have been ahead of Asia in every year since 1994 except 2004, 2017 and 2018. Their first giant outbreak in this data was Cuba's in 1977, with 480,000 cases.
-- **Europe now catches dengue at home.** France, Italy and Spain had 3 local cases in 2021, more than 300 in 2024 and 33 in 2025. Madeira, in Portugal, had an outbreak of 1,070 in 2012.
+- **Europe now catches dengue at home.** France, Italy and Spain had 3 local cases in 2021, more than 300 in 2024 and 33 in 2025. Madeira, in Portugal, had an outbreak from September 2012 to March 2013. This data has 1,070 cases for 2012; the EU's health agency [counted 1,080 confirmed cases and another 2,170 probable ones](https://www.ecdc.europa.eu/en/news-events/surveillance-prevention-and-control-dengue-madeira-lessons-learnt-after-2013-ecdc).
 
 ## Data
 

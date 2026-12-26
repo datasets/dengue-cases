@@ -408,7 +408,7 @@
                 ]
               },
               {
-                "filter": "datum.yr == 2019 || datum.yr >= 2023"
+                "filter": "datum.yr == 2019 || datum.yr == 2024"
               },
               {
                 "calculate": "format(datum.tot, '.1f')",
